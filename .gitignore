@@ -1,0 +1,15 @@
+# IDE settings
+/.vscode/
+/.idea/
+*.iml
+
+# Python virtual environments and bytecode
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+
+# Pytest and Playwright output
+.pytest_cache/
+/test-results/
+/playwright-report/

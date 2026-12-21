@@ -12,7 +12,9 @@ class InventoryPage(BasePage):
         self.cart_link = page.get_by_test_id("shopping-cart-link")
 
     def add_product_to_cart(self, product_name: str):
-        product_card = self.inventory_items.filter(has_text=product_name)
+        product_card = self.inventory_items.filter(
+            has=self.page.get_by_text(product_name, exact=True)
+        )
         product_card.get_by_role("button", name="Add to cart").click()
         return self
 

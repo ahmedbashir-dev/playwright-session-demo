@@ -10,7 +10,9 @@ class CartPage(BasePage):
         self.checkout_button = page.get_by_role("button", name="Checkout")
 
     def get_item_locator(self, product_name: str):
-        return self.cart_items.filter(has_text=product_name)
+        return self.cart_items.filter(
+         has=self.page.get_by_text(product_name, exact=True)
+        )
 
     def proceed_to_checkout(self):
         self.checkout_button.click()
