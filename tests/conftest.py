@@ -5,6 +5,7 @@ from playwright.sync_api import Playwright, Page
 
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
+from config.config import config
 
 
 @pytest.hookimpl(hookwrapper=True)
@@ -39,5 +40,5 @@ def login_page(page: Page) -> LoginPage:
 @pytest.fixture
 def logged_in_page(login_page: LoginPage) -> InventoryPage:
     """Logs in with standard_user and returns the InventoryPage"""
-    return login_page.login("standard_user", "secret_sauce")
+    return login_page.login(config.STANDARD_USER, config.STANDARD_PASSWORD)
 

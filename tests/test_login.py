@@ -1,6 +1,9 @@
 import pytest
-from playwright.sync_api import Page, expect
+from playwright.sync_api import expect
 from pages.login_page import LoginPage
+from utils.data_loader import load_json_data
+
+login_data = load_json_data("login_data.json")
 
 
 def test_valid_login(login_page: LoginPage):
@@ -9,17 +12,12 @@ def test_valid_login(login_page: LoginPage):
 
 
 @pytest.mark.parametrize(
-    "username, password, expected_error",
-    [
-        ("locked_out_user", "secret_sauce", "Sorry, this user has been locked out."),
-        ("standard_user", "wrong_password", "Username and password do not match any user in this service"),
-        ("", "secret_sauce", "Username is required"),
-        ("standard_user", "", "Password is required"),
-    ]
+    "case",
+    [pytest.param(item, id=item['id']) for item in login_data['invalid_logins']]
 )
-def test_invalid_login_scenarios(login_page: LoginPage, username: str, password: str, expected_error: str):
-    login_page.login(username, password)
+def test_invalid_login_scenarios(login_page: LoginPage, case: dict):
+    login_page.login(case['username'], case['password'])
 
     expect(login_page.error_banner).to_be_visible()
-    expect(login_page.error_banner).to_contain_text(expected_error)
+    expect(login_page.error_banner).to_contain_text(case["expected_error"])
 
