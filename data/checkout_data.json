@@ -1,0 +1,25 @@
+{
+  "valid_checkout": {
+    "product_name": "Sauce Labs Backpack",
+    "first_name": "John",
+    "last_name": "Doe",
+    "postal_code": "54000",
+    "expected_confirmation": "Thank you for your order!"
+  },
+  "missing_fields": [
+    {
+      "id": "missing_first_name",
+      "first_name": "",
+      "last_name": "Doe",
+      "postal_code": "54000",
+      "expected_error": "Error: First Name is required"
+    },
+    {
+      "id": "missing_postal_code",
+      "first_name": "John",
+      "last_name": "Doe",
+      "postal_code": "",
+      "expected_error": "Error: Postal Code is required"
+    }
+  ]
+}

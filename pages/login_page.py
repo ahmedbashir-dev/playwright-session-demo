@@ -1,10 +1,10 @@
 from playwright.sync_api import Page
 from pages.base_page import BasePage
 from pages.inventory_page import InventoryPage
-
+from config.config import config
 
 class LoginPage(BasePage):
-    URL = "https://saucedemo.com/"
+
 
     def __init__(self, page: Page):
         super().__init__(page)
@@ -15,7 +15,7 @@ class LoginPage(BasePage):
         self.error_banner = page.get_by_role("alert")
 
     def load(self):
-        self.open(self.URL)
+        self.open(config.BASE_URL)
         return self
 
     def login(self, username: str, password: str):
