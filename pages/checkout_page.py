@@ -5,11 +5,14 @@ from pages.base_page import BasePage
 class CheckoutPage(BasePage):
     def __init__(self, page: Page):
         super().__init__(page)
+        # Step 1: Information
         self.firstname_input = page.get_by_test_id("firstName")
         self.lastname_input = page.get_by_placeholder("Last Name")
         self.postal_code_input = page.get_by_placeholder("Zip/Postal Code")
         self.continue_button = page.get_by_role("button", name="Continue")
+        self.error_message = page.get_by_test_id("error")
 
+        # Step 2: Overview & complete
         self.finish_button = page.get_by_role("button", name="Finish")
         self.complete_header = page.get_by_test_id("complete-header")
 
