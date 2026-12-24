@@ -2,7 +2,7 @@ name: Playwright E2E Tests
 on: pull_request
 jobs:
   ui-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:
@@ -20,7 +20,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: install Playwright Chromium browser
+      - name: Install Playwright Chromium browser
         run: playwright install --with-deps chromium
 
       - name: Run playwright tests
